@@ -29,4 +29,10 @@ public class ProductController {
         myList.add(myProduct);
         return myProduct;
     }
+
+    @GetMapping("/ProductCount")
+    public int ProductCount(){
+        return myList.size();
+
+    }
 }

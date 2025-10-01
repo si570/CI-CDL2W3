@@ -1,7 +1,9 @@
 package ie.atu.lab2w3;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @RequestMapping("/product")
 @RestController
@@ -13,10 +15,18 @@ public class ProductController {
         return "hello";
     }
 
+    List<Product> myList = new ArrayList<>();
     @GetMapping("/getproduct")
     public Product getProduct()
     {
         Product myProduct = new Product("TV",499);
+        return myProduct;
+    }
+
+    @PostMapping("/addProduct")
+    public Product addProduct(@Valid @RequestBody Product myProduct)
+    {
+        myList.add(myProduct);
         return myProduct;
     }
 }
